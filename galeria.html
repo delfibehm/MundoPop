@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería | MundoPop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+        <img src="logo.png" alt="MundoPop Logo">
+    </a>
+    <nav>
+        <ul>
+            <a href='historia.html'>HISTORIA</a>
+            <a href="figuras.html">FIGURAS</a>
+            <a href="galeria.html" class="activo">GALERÍA</a>
+            <a href="eventos.html">EVENTOS</a>
+            <a href="contacto.html">CONTACTO</a>
+        </ul>
+    </nav>
+</header>
+
+  <div class="fondo-imagen galeria-body">
+    <div class="overlay"></div>
+    <div class="galeria-fondo">
+      <main class="galeria-main">
+        <section class="galeria-intro">
+          <h1>GALERÍA</h1>
+        </section>
+
+        <section class="galeria-grid">
+
+          <!-- Galería de imágenes -->
+          <div class="galeria-item">
+            <img src="marilyn.jpg" alt="Marilyn Diptych" onclick="abrirLightbox(this)" data-autor="Andy Warhol" data-obra="Marilyn Diptych (1962)" >
+            <p>Marilyn Diptych</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="campbells.png" alt="Campbell’s Soup Cans" onclick="abrirLightbox(this)" data-autor="Andy Warhol" data-obra="Campbell's Soup Cans (1962)">
+            <p>Campbell’s Soup Cans</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="homes.jpg" alt="Just what is it..." onclick="abrirLightbox(this)" data-autor="Richard Hamilton" data-obra="Just what is it that makes today's homes so different, so appealing? (1956)">
+            <p>Just what is it...</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="drowning.jpg" alt="Drowning Girl" onclick="abrirLightbox(this)" data-autor="Roy Lichtenstein" data-obra="Drowning Girl (1963)">
+            <p>Drowning Girl</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="hopeless.jpg" alt="Hopeless" onclick="abrirLightbox(this)" data-autor="Roy Lichtenstein" data-obra="Hopeless (1963)">
+            <p>Hopeless</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="mao.jpg" alt="Mao" onclick="abrirLightbox(this)" data-autor="Andy Warhol" data-obra="Mao (1972)">
+            <p>Mao</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="elvis.jpg" alt="Eight Elvises" onclick="abrirLightbox(this)" data-autor="Andy Warhol" data-obra="Eight Elvises (1963)">
+            <p>Eight Elvises</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="whaam.jpeg" alt="Whaam!" onclick="abrirLightbox(this)" data-autor="Roy Lichtenstein" data-obra="Whaam! (1963)">
+            <p>Whaam!</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="f111.jpg" alt="F-111" onclick="abrirLightbox(this)" data-autor="James Rosenquist" data-obra="F-111 (1964)">
+            <p>F-111</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="greencoca.jpeg" alt="Green Coca" onclick="abrirLightbox(this)" data-autor="Andy Warhol" data-obra="Green Coca-Cola Bottles (1962)">
+            <p>Green Coca-Cola Bottles</p>
+          </div>
+
+
+
+          <div class="galeria-item">
+            <img src="lookmickey.jpg" alt="Mickey" onclick="abrirLightbox(this)" data-autor="Roy Lichtenstein" data-obra="Look Mickey (1961)">
+            <p>Look Mickey</p>
+          </div>
+
+          <div class="galeria-item">
+            <img src="houseoffire.jpg" alt="House of fire" onclick="abrirLightbox(this)" data-autor="James Rosenquist" data-obra="House of Fire (1981)">
+            <p>House of Fire</p>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MundoPop. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="cerrarLightbox()">
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-obra"></p>
+      <p id="lightbox-autor"></p>
+    </div>
+  </div>  
+
+  <script>
+    function abrirLightbox(element) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const titulo = document.getElementById('lightbox-obra');
+      const autor = document.getElementById('lightbox-autor');
+  
+      img.src = element.src;
+      img.alt = element.alt;
+      titulo.textContent = element.dataset.obra || '';
+      autor.textContent = element.dataset.autor ? 'Autor: ' + element.dataset.autor : '';
+  
+      lightbox.style.display = 'flex';
+    }
+  
+    function cerrarLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+  
+</body>
+</html>
